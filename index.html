@@ -635,6 +635,8 @@ try{
     zeneBe=function(){
       if(be)return;try{
         if(!ac)epit();
+        try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+        try{if(!window._csend){var n=4000,b=new Uint8Array(44+n),w=function(o,s){for(var i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)},u=function(o,v,l){for(var i=0;i<l;i++)b[o+i]=(v>>(8*i))&255};w(0,'RIFF');u(4,36+n,4);w(8,'WAVEfmt ');u(16,16,4);u(20,1,2);u(22,1,2);u(24,8000,4);u(28,8000,4);u(32,1,2);u(34,8,2);w(36,'data');u(40,n,4);for(var i=0;i<n;i++)b[44+i]=128;window._csend=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));window._csend.loop=true}window._csend.play().catch(function(){})}catch(e){}
         if(ac.state==='suspended')ac.resume();
         be=true;kovetkezo=ac.currentTime+.15;
         mester.gain.cancelScheduledValues(ac.currentTime);mester.gain.setTargetAtTime(.55,ac.currentTime,1.2);
@@ -644,7 +646,7 @@ try{
     };
     zeneKi=function(){
       if(!be)return;be=false;zg.setAttribute('aria-pressed','false');clearInterval(idoz);
-      try{mester.gain.setTargetAtTime(0,ac.currentTime,.3)}catch(er){}
+      try{mester.gain.setTargetAtTime(0,ac.currentTime,.3)}catch(er){}try{if(window._csend)window._csend.pause()}catch(er){}
     };
     zg.addEventListener('click',function(){be?zeneKi():zeneBe()});
     document.addEventListener('visibilitychange',function(){if(!ac)return;if(document.hidden){ac.suspend()}else if(be){ac.resume();kovetkezo=ac.currentTime+.1}});
